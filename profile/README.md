@@ -1,23 +1,19 @@
 <img src="banner.png" alt="GitStrip: find and remove code that runs by itself, before you open the project." width="100%">
 
-GitStrip is a free, open source macOS app that checks an archive or project folder for anything that would run code on your Mac on its own. Drag the file in, read what it finds, choose what to keep and save a cleaned copy.
+**Protection from fake job interview malware.** GitStrip is a free, open source Mac app that checks a recruiter's coding test, take-home task or repository for anything that would run code by itself (git hooks, git settings that run commands, VS Code tasks, npm install scripts, AI-assistant settings and hidden code) and strips it out before you open the project.
+
+[**Download for Mac**](https://github.com/GitStrip/gitstrip/releases/latest) · [Website](https://gitstrip.github.io) · [How the scam works](https://gitstrip.github.io/fake-job-interview-scam/) · [If you already ran it](https://gitstrip.github.io/if-you-ran-it/)
 
 ### Why it exists
 
-In the fake job-interview scam, a "recruiter" sends a take-home task as a zip with a malicious git hook inside. Cloning never copies hooks, but a zip carries the whole `.git` folder, so your first `git checkout` or `git commit` can run the attacker's code.
+A "recruiter" offers a well-paid remote job and sends a short coding test. The test arrives as a zip, a private repository or a link, and you are asked to open it, run `npm install`, or switch to another branch. Hidden inside is code that steals SSH keys, passwords, browser sessions and crypto wallets. GitStrip shows you that code as plain text, never runs it, and gives you a clean copy.
 
-### What it looks for
+### What is here
 
-- **Git:** hooks, and settings that run commands
-- **Editors and AI assistants:** files that run commands when a project is opened
-- **Hidden code:** payloads disguised as images, data or other files
+- [**gitstrip**](https://github.com/GitStrip/gitstrip): the Mac app, the `gitstrip-scan` command-line scanner (macOS and Linux), a GitHub Action for CI, and extensions for VS Code and JetBrains IDEs
+- [**homebrew-tap**](https://github.com/GitStrip/homebrew-tap): `brew install --cask gitstrip/tap/gitstrip`
+- [**gitstrip.github.io**](https://github.com/GitStrip/gitstrip.github.io): the website
 
-Files are read as bytes and shown as plain text. Nothing from the archive runs during a check.
+Seen a new trick? [Report it](https://github.com/GitStrip/gitstrip/issues/new/choose): each one becomes a rule and a test case.
 
-A cleaned project is not guaranteed to be safe. GitStrip cannot tell whether the project's own code is malicious, so read it before you run it.
-
-### Availability
-
-GitStrip is for macOS 14 or later, under the MIT licence. The source code and download will be published in this organisation.
-
-Made by District5 Ltd.
+Made by District5 Ltd. MIT licence.
